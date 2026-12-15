@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>kcptun-panel</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="banner">
+    <span class="brand">kcptun-panel</span>
+  </header>
+
+  <div class="layout">
+    <nav class="sidebar">
+      <a href="#/overview" data-page="overview">概览</a>
+      <a href="#/versions" data-page="versions">版本管理</a>
+      <a href="#/nodes" data-page="nodes">节点管理</a>
+    </nav>
+
+    <main class="content">
+      <section id="page-overview" class="page">
+        <div class="page-header">
+          <h1>概览</h1>
+          <span id="overview-version" class="page-subtitle"></span>
+        </div>
+        <div id="overview-stats" class="stats-grid"></div>
+        <h2 class="section-title">节点状态</h2>
+        <table class="table">
+          <thead>
+            <tr><th>名称</th><th>备注</th><th>版本</th><th>本地端口</th><th>远程地址</th><th>自动启动</th><th>状态</th></tr>
+          </thead>
+          <tbody id="overview-node-list">
+            <tr><td colspan="7" class="empty">暂无节点</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="page-versions" class="page">
+        <div class="page-header">
+          <h1>版本管理</h1>
+          <button type="button" id="version-add-btn" class="primary">添加版本</button>
+        </div>
+        <p id="version-message" class="message"></p>
+        <table class="table">
+          <thead>
+            <tr><th>版本名称</th><th>备注</th><th>版本</th><th>路径</th><th>添加时间</th><th>操作</th></tr>
+          </thead>
+          <tbody id="version-list">
+            <tr><td colspan="6" class="empty">暂无版本</td></tr>
+          </tbody>
+        </table>
+
+        <div id="version-modal" class="modal-overlay hidden">
+          <div class="modal" role="dialog" aria-modal="true" aria-labelledby="version-modal-title">
+            <div class="modal-header">
+              <h2 id="version-modal-title">添加版本</h2>
+              <button type="button" id="version-modal-close" class="icon-btn" aria-label="关闭">×</button>
+            </div>
+            <form id="version-form">
+              <div class="form-grid">
+                <div class="span-2">
+                  <span class="field-label">二进制路径</span>
+                  <div class="field-row">
+                    <input id="version-path" type="text" placeholder="填写 kcptun 客户端可执行文件路径" required>
+                    <button type="button" id="version-test">测试</button>
+                  </div>
+                </div>
+                <label>版本名称
+                  <input id="version-name" type="text" maxlength="64" placeholder="必填" required>
+                </label>
+                <label>备注
+                  <input id="version-remark" type="text" maxlength="256" placeholder="可选">
+                </label>
+              </div>
+              <p id="version-form-message" class="message"></p>
+              <div class="modal-actions">
+                <div class="modal-actions-right">
+                  <button type="button" id="version-cancel">取消</button>
+                  <button type="submit" id="version-submit" class="primary">添加</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section id="page-nodes" class="page">
+        <div class="page-header">
+          <h1>节点管理</h1>
+          <button type="button" id="node-add-btn" class="primary">添加节点</button>
+        </div>
+        <p id="node-message" class="message"></p>
+        <table class="table">
+          <thead>
+            <tr><th>名称</th><th>备注</th><th>版本</th><th>本地端口</th><th>远程地址</th><th>模式</th><th>自动启动</th><th>状态</th><th>操作</th></tr>
+          </thead>
+          <tbody id="node-list">
+            <tr><td colspan="9" class="empty">暂无节点</td></tr>
+          </tbody>
+        </table>
+
+        <div id="node-modal" class="modal-overlay hidden">
+          <div class="modal" role="dialog" aria-modal="true" aria-labelledby="node-modal-title">
+            <div class="modal-header">
+              <h2 id="node-modal-title">添加节点</h2>
+              <button type="button" id="node-modal-close" class="icon-btn" aria-label="关闭">×</button>
+            </div>
+            <form id="node-form">
+              <div class="form-grid">
+                <label>名称
+                  <input id="node-name" type="text" placeholder="填写节点名称" required>
+                </label>
+                <label>版本
+                  <select id="node-version" required></select>
+                </label>
+                <label>本地端口
+                  <input id="node-local-port" type="text" inputmode="numeric" placeholder="填写本地监听端口" required>
+                </label>
+                <label>模式
+                  <select id="node-mode">
+                    <option value="fast3">fast3</option>
+                    <option value="fast2" selected>fast2</option>
+                    <option value="fast">fast</option>
+                    <option value="normal">normal</option>
+                    <option value="manual">manual</option>
+                  </select>
+                </label>
+                <div class="span-2">
+                  <span class="field-label">远程地址</span>
+                  <div class="field-row">
+                    <input id="node-remote-host" type="text" placeholder="填写服务器 IP 或域名" required>
+                    <input id="node-remote-port" type="text" inputmode="numeric" placeholder="填写服务器端口" required>
+                  </div>
+                </div>
+                <div class="span-2">
+                  <span class="field-label">密钥</span>
+                  <div class="field-row">
+                    <input id="node-key" type="text" required>
+                    <button type="button" id="node-key-random">随机生成</button>
+                  </div>
+                </div>
+                <label class="span-2">备注
+                  <input id="node-remark" type="text" maxlength="256" placeholder="可选">
+                </label>
+                <label class="checkbox-label span-2">
+                  <input id="node-enable" type="checkbox" checked>
+                  服务启动时自动启动节点（enable）
+                </label>
+              </div>
+              <p id="node-form-message" class="message"></p>
+              <div class="modal-actions">
+                <button type="button" id="node-delete" class="danger hidden">删除节点</button>
+                <div class="modal-actions-right">
+                  <button type="button" id="node-cancel">取消</button>
+                  <button type="submit" id="node-submit" class="primary">添加</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div id="server-modal" class="modal-overlay hidden">
+          <div class="modal" role="dialog" aria-modal="true" aria-labelledby="server-modal-title">
+            <div class="modal-header">
+              <h2 id="server-modal-title">服务端参数</h2>
+              <button type="button" id="server-modal-close" class="icon-btn" aria-label="关闭">×</button>
+            </div>
+            <div class="form-grid">
+              <label class="span-2">转发目标
+                <input id="server-target" type="text" placeholder="127.0.0.1:8388">
+              </label>
+            </div>
+            <textarea id="server-command" class="command-output" rows="3" readonly></textarea>
+            <p id="server-message" class="message"></p>
+            <div class="modal-actions right">
+              <button type="button" id="server-copy" class="primary">复制</button>
+              <button type="button" id="server-close">关闭</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

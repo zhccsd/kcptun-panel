@@ -1,0 +1,17 @@
+[Unit]
+Description = kcptun-panel
+After = network-online.target syslog.target
+Wants = network-online.target
+
+[Service]
+Type=simple
+ExecStart=/home/myuser/kcptun-panel/kcptun-panel --addr :8080
+KillSignal=SIGTERM
+TimeoutStopSec=5
+KillMode=control-group
+PrivateTmp=true
+StandardOutput=syslog
+StandardError=inherit
+
+[Install]
+WantedBy=multi-user.target
